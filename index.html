@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAA Ledger</title>
+<style>
+
+:root{--bg:#f0f0f1;--ink:#1d2327;--mut:#646970;--line:#c3c4c7;--line2:#dcdcde;--side:#1d2327;--side2:#2c3338;--or:#f56e00;--pos:#00a32a;--neg:#d63638;--zebra:#f6f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue","Noto Sans Bengali",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+.bar{height:32px;background:var(--side);color:#c3c4c7;display:flex;align-items:center;gap:16px;padding:0 14px;position:sticky;top:0;z-index:5;font-size:13px}.bar b{color:#fff}.bar span{margin-left:auto}.bar a{color:#c3c4c7;cursor:pointer}.bar a:hover{color:var(--or)}
+.app{display:grid;grid-template-columns:180px 1fr;min-height:calc(100vh - 32px)}
+nav{background:var(--side);padding:8px 0;position:sticky;top:32px;height:calc(100vh - 32px);overflow:auto}
+nav a{display:flex;gap:9px;align-items:center;padding:9px 12px;color:#f0f0f1;cursor:pointer}nav a i{font-style:normal;width:20px;text-align:center;filter:grayscale(1) brightness(1.6)}
+nav a:hover{background:var(--side2);color:var(--or)}nav a.on{background:var(--or);color:#fff;font-weight:600}nav a.on i{filter:grayscale(1) brightness(3)}
+main{padding:20px 24px;min-width:0}
+h2{margin:0 0 16px;font-size:23px;font-weight:400}h3{margin:22px 0 10px;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);padding:16px;margin-bottom:16px}
+.gd{border-top:3px solid var(--ink)}.og{border-top:3px solid #8c8f94}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}
+.k{background:#fff;border:1px solid var(--line);border-left:4px solid #8c8f94;padding:10px 14px}.k.g{border-left-color:var(--ink)}.k.o{border-left-color:var(--or)}
+.k small{color:var(--mut);display:block}.k b{font-size:24px;font-weight:600}.k em{display:block;font-style:normal;font-size:12.5px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;flex:1 1 150px;min-width:0}
+input,select,textarea{padding:6px 10px;border:1px solid #8c8f94;border-radius:4px;background:#fff;width:100%;font-weight:400}
+.dt{position:relative;display:block;width:100%}
+.dt>input[data-dt]{padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d2327' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") no-repeat right 10px center/17px}
+.dt>.dpk{position:absolute;right:0;top:0;width:38px;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+.dt>.dpk::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 1px var(--or);outline:0}input:read-only{background:var(--zebra);color:var(--mut)}
+.btn{border:1px solid var(--ink);border-radius:3px;padding:6px 14px;background:var(--ink);color:#fff;cursor:pointer;font-weight:500}.btn:hover{border-color:var(--or);background:#000}
+.btn.g{background:#fff;color:var(--ink)}.btn.g:hover{color:var(--or)}.btn.s{padding:2px 9px;font-size:13px}
+.btn.d{background:#fff;color:var(--neg);border-color:var(--neg)}.btn.d.sure{background:var(--neg);color:#fff}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}
+th{font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}th.l,td.l{text-align:left}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.dh td{background:var(--line2)!important;text-align:left}.dh span{float:right;color:var(--mut);font-size:13px}
+.hl td{background:var(--line2)!important;font-weight:700}
+.tag,.chip{background:var(--bg);border:1px solid var(--line);padding:1px 8px;border-radius:3px;font-size:12.5px;font-weight:500}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--mut)}.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.link{background:none;border:0;padding:0;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:underline}.link:hover{color:var(--or)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+summary{cursor:pointer}details[open] summary{margin-bottom:12px}
+.toast{position:fixed;top:44px;right:20px;background:#fff;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--pos);padding:10px 16px;box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:9;max-width:90vw}.toast.err{border-left-color:var(--neg)}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login form{width:100%;max-width:360px;padding:26px}.login input{margin-bottom:10px}
+@media (max-width:760px){.app{grid-template-columns:1fr}nav{position:static;height:auto;display:flex;overflow-x:auto;padding:0}nav a{white-space:nowrap}main{padding:14px}}
+</style></head>
+<body><div id="app"></div>
+<script type="module">
+const $=s=>document.querySelector(s),n=v=>parseFloat(v)||0,f=v=>n(v).toLocaleString("en-US",{maximumFractionDigits:2});
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fd=d=>d?new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):"";
+const dmy=d=>d?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):"";
+const dparse=t=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(t||"").trim());if(!m)return"";const d=m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0"),x=new Date(d+"T00:00:00");return x.getFullYear()==+m[3]&&x.getMonth()+1==+m[2]&&x.getDate()==+m[1]?d:""};
+const dget=id=>dparse(($("#"+id)||{}).value),dbad=id=>{const e=$("#"+id);return!!(e&&e.value.trim()&&!dparse(e.value))};
+const dfield=(id,v)=>'<span class="dt"><input id="'+id+'" data-dt="1" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" autocomplete="off" value="'+dmy(v)+'"><input type="date" class="dpk" tabindex="-1" aria-label="Pick date" data-for="'+id+'" value="'+(v||"")+'"></span>';
+const G="https://www.gstatic.com/firebasejs/10.12.2/",Q=new URLSearchParams(location.search);
+const KINDS=["1st DP","Feed","1st Premium","Event"];
+let store,me=null,D={cust:[],dp:[],wd:[],sal:[],users:[]},st={v:"dash",cid:null,from:"",to:"",q:"",edit:null,arm:"",showC:false,editC:null,dd:""};
+const adm=()=>me&&me.role==="admin";
+const toast=t=>{const d=document.createElement("div");d.className="toast"+(/^(Enter|Select|This|Choose|Something|Not)/.test(t)?" err":"");d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3000)};
+const guard=p=>p.catch(e=>toast(e.message||"Something went wrong"));
+const inR=e=>(!st.from||e.date>=st.from)&&(!st.to||e.date<=st.to);
+const hit=(...a)=>{const q=st.q.trim().toLowerCase();return!q||a.join(" ").toLowerCase().includes(q)};
+const ofC=(x,c)=>x.cid?x.cid===c.id:(!!c.uid&&!!x.uid&&x.uid.toLowerCase()===c.uid.toLowerCase());
+const fdOf=cid=>((D.cust.find(x=>x.id===cid)||{}).fdName||"");
+const fdE=x=>{const c=D.cust.find(c=>ofC(x,c));return(c&&c.fdName)||x.fdName||""};
+const sum=l=>l.reduce((s,x)=>s+n(x.amount),0);
+const byD=(a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0);
+const delBtn=(k,id)=>adm()?'<button class="btn d s" data-a="del" data-k="'+k+'" data-id="'+id+'">'+(st.arm===k+id?"Sure?":"Delete")+"</button>":"";
+const cnt=v=>v+(v===1?" entry":" entries"),kc=(l,v,c,s,d)=>'<div class="k '+(c||"")+'"><small>'+l+"</small><b>"+(d?m(v):f(v))+"</b><em>"+(s||"&nbsp;")+"</em></div>";
+const fbar=ph=>'<div class="card"><div class="row"><label>From'+dfield("ff",st.from)+'</label><label>To'+dfield("ft",st.to)+'</label>'+(ph?'<label style="flex:2 1 220px">Search<input id="fq" placeholder="'+ph+'" value="'+esc(st.q)+'"></label>':"")+'<button class="btn g" data-a="clr">Clear</button></div></div>';
+const home=()=>{st.pre=null;st.cid=null;st.edit=null;st.showC=false;st.editC=null;st.arm="";st.q=""};
+const dl=(name,blob)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+
+/* date-by-date: DP and withdraw counted separately */
+function dsum(dp,wd){const g={},at=d=>g[d]=g[d]||{d,pc:0,pa:0,wc:0,wa:0};dp.forEach(x=>{const r=at(x.date);r.pc++;r.pa+=n(x.amount)});wd.forEach(x=>{const r=at(x.date);r.wc++;r.wa+=n(x.amount)});
+ const rs=Object.values(g).sort((a,b)=>a.d<b.d?1:-1),T=rs.reduce((t,r)=>({pc:t.pc+r.pc,pa:t.pa+r.pa,wc:t.wc+r.wc,wa:t.wa+r.wa}),{pc:0,pa:0,wc:0,wa:0}),nt=v=>'<td class="'+(v<0?"neg":"pos")+'"><b>'+f(v)+"</b></td>";
+ return{T,html:'<div class="card tw"><table><thead><tr><th class="l">Date</th><th>DP entries</th><th>DP amount</th><th>Withdraw entries</th><th>Withdraw amount</th><th>Net (DP - Withdraw)</th></tr></thead><tbody>'+
+  (rs.map(r=>'<tr><td class="l">'+fd(r.d)+"</td><td>"+r.pc+"</td><td>"+f(r.pa)+"</td><td>"+r.wc+"</td><td>"+f(r.wa)+"</td>"+nt(r.pa-r.wa)+"</tr>").join("")||'<tr><td class="l mut" colspan="6">No entries yet. Add a customer, then add DP or withdraw.</td></tr>')+
+  '</tbody><tfoot><tr><td class="l">Total</td><td>'+T.pc+"</td><td>"+f(T.pa)+"</td><td>"+T.wc+"</td><td>"+f(T.wa)+"</td>"+nt(T.pa-T.wa)+"</tr></tfoot></table></div>"}}
+const kpis=(T,nc)=>'<div class="grid">'+(nc==null?"":kc("Customers",nc))+kc("Total DP",T.pa,"g",cnt(T.pc))+kc("Total withdraw",T.wa,"o",cnt(T.wc))+kc("Net balance",T.pa-T.wa,"","DP - Withdraw")+"</div>";
+
+/* entry list grouped by date, each date shows its own count and total */
+function list(k,l,h){l=l.slice().sort(byD);const dpk=k==="dp",A=["Amount",x=>f(x.amount)],C=["Customer",x=>esc(x.name),1],U=["UID",x=>esc(x.uid),1],R=["Remarks",x=>esc(x.remarks),1],F=["FD name",x=>"<b>"+esc(fdE(x))+"</b>",1],W=["FD name",x=>"<b>"+esc(fdE(x))+"</b>",1];
+ let cols=dpk?[C,F,U,["Type",x=>'<span class="tag">'+esc(x.kind)+"</span>",1],R,A]:[U,W,R,A];if(h)cols=cols.filter(c=>c!==C&&c!==U&&c!==F);
+ const span=cols.length+1,g={};l.forEach(x=>(g[x.date]=g[x.date]||[]).push(x));let body="";
+ Object.keys(g).sort().reverse().forEach(d=>{const a=g[d];body+='<tr class="dh"><td colspan="'+span+'"><b>'+fd(d)+"</b><span>"+a.length+(a.length>1?" entries":" entry")+", total "+f(sum(a))+"</span></td></tr>"+
+  a.map(x=>"<tr>"+cols.map(c=>'<td class="'+(c[2]?"l":"")+'">'+c[1](x)+"</td>").join("")+'<td><button class="btn g s" data-a="editx" data-k="'+k+'" data-id="'+x.id+'">Edit</button> '+delBtn(k,x.id)+"</td></tr>").join("")});
+ return'<div class="card tw '+(dpk?"gd":"og")+'"><table><thead><tr>'+cols.map(c=>'<th class="'+(c[2]?"l":"")+'">'+c[0]+"</th>").join("")+"<th></th></tr></thead><tbody>"+(body||'<tr><td class="l mut" colspan="'+span+'">No entries yet.</td></tr>')+
+  '</tbody><tfoot><tr><td class="l" colspan="'+(span-2)+'">Total, '+l.length+(l.length===1?" entry":" entries")+"</td><td>"+f(sum(l))+"</td><td></td></tr></tfoot></table></div>"}
+
+function entry(k){const dpk=k==="dp",e=st.edit?D[k].find(x=>x.id===st.edit):null,cs=D.cust.slice().sort((a,b)=>a.name.localeCompare(b.name)),cu=e?D.cust.find(c=>ofC(e,c)):null;
+ const fds=[...new Set(D.dp.concat(D.wd,D.cust).map(x=>x.fdName).filter(Boolean))].map(x=>'<option value="'+esc(x)+'">').join("");
+ const form="<h2>"+(dpk?"Daily DP":"Daily Withdraw")+'</h2><div class="card"><h3 style="margin:0 0 12px">'+(e?"Edit entry":"New entry")+'</h3><div class="row"><label>Date'+dfield("f_d",e?e.date:st.dd||today())+'</label>'+
+  (dpk?'<label>Customer name<select id="f_c"><option value="">Select customer</option>'+cs.map(c=>'<option value="'+c.id+'"'+(e&&c.id===e.cid?" selected":"")+">"+esc(c.name)+"</option>").join("")+'</select></label><label>FD name<input id="f_f" list="fdl" autocomplete="off" value="'+esc(cu&&cu.fdName?cu.fdName:(e?e.fdName:""))+'"'+(cu&&cu.fdName?" readonly":"")+'><datalist id="fdl">'+fds+'</datalist></label><label>UID<input id="f_u" readonly value="'+esc(cu?cu.uid:"")+'"></label>':'<label>Customer UID<input id="f_u" autocomplete="off" placeholder="Type UID" value="'+esc(e?e.uid:"")+'"></label><label>FD name<input id="f_f" list="fdl" autocomplete="off" value="'+esc(cu&&cu.fdName?cu.fdName:(e?e.fdName:""))+'"'+(cu&&cu.fdName?" readonly":"")+'><datalist id="fdl">'+fds+'</datalist></label>')+
+  (dpk?'<label>Type<select id="f_t">'+KINDS.map(x=>"<option"+(e&&e.kind===x?" selected":"")+">"+x+"</option>").join("")+"</select></label>":"")+
+  '<label style="flex:2 1 200px">Remarks<input id="f_r" value="'+esc(e?e.remarks:"")+'"></label><label>Amount<input type="number" step="any" id="f_a" value="'+(e?e.amount:"")+'"></label></div><div class="row" style="margin-top:14px"><button class="btn a" data-a="fsave" data-k="'+k+'">Save entry</button>'+(e?'<button class="btn g" data-a="cancel">Cancel</button>':"")+"</div></div>";
+ const l=D[k].filter(x=>inR(x)&&hit(dpk?x.name:"",x.uid,x.remarks,x.kind,fdE(x)));
+ return[form+fbar(dpk?"Customer, FD name, UID, type or remarks":"FD name, UID or remarks"),'<div class="grid">'+kc(dpk?"Total DP":"Total withdraw",sum(l),dpk?"g":"o",cnt(l.length))+kc("Days",new Set(l.map(x=>x.date)).size)+"</div>"+list(k,l)]}
+
+/* ---- calculator (same steps as the IAA Salary Sheet) ---- */
+const rows0=()=>[{m:"bKash Merchant",a:"",p:10},{m:"Bank Transfer",a:"",p:15},{m:"Other channel",a:"",p:0}];
+let cfg={p:5,mg:50,fd:32,nc:8,t2:"CS, 17\nGroup, 16\nKill+Newbie, 17\nAccount, 10",pt:"Roy, 1, yes\nAryan, 1, yes\nMarco, 0.5, no"},cc={cid:"",fd:"",nc:"",wd:"",rows:rows0()};
+const S=(l,k)=>l.reduce((s,x)=>s+x[k],0),ln=t=>String(t||"").split("\n").map(s=>s.split(",").map(x=>x.trim())).filter(a=>a[0]);
+function cmp(){const rows=cc.rows.map(r=>{const a=n(r.a),fee=a*n(r.p)/100;return{m:r.m,a,p:n(r.p),fee,net:a-fee}}),gross=S(rows,"a"),fees=S(rows,"fee"),net=gross-fees,plat=net*n(cfg.p)/100,bal=net-plat,wd=n(cc.wd),dist=bal-wd,mg=dist*n(cfg.mg)/100,t1=dist-mg,
+ fdA=t1*n(cfg.fd)/100,ncA=t1*n(cfg.nc)/100,t2=ln(cfg.t2).map(a=>({n:a[0],p:n(a[1]),v:t1*n(a[1])/100})),
+ pt=ln(cfg.pt).map(a=>({n:a[0],w:n(a[1]),pf:/^(y|1|t)/i.test(a[2]||"")})),tw=S(pt,"w")||1,npf=pt.filter(x=>x.pf).length||1;
+ pt.forEach(x=>{x.mp=mg*x.w/tw;x.pv=x.pf?plat/npf:0;x.tot=x.mp+x.pv});const rec=plat+wd+mg+fdA+ncA+S(t2,"v");
+ return{rows,gross,fees,net,plat,bal,wd,dist,mg,t1,fdA,ncA,t2,t2T:t1-fdA-ncA,pt,rec,diff:Math.abs(net-rec)<.005?0:net-rec}}
+const m=v=>n(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function cmpHTML(){const c=cmp(),cu=D.cust.find(x=>x.id===cc.cid);
+ if(!c.gross&&!c.wd)return'<div class="card mut">Enter an amount above. The result updates as you type.</div>';
+ const ab=(nm,amt,why)=>nm?' <button class="btn g s" data-a="tosal" data-name="'+esc(nm)+'" data-amt="'+(+amt.toFixed(2))+'" data-why="'+esc(why)+'">Add to salary</button>':"",
+ kv=(t,rows,d)=>{const tb='<table style="min-width:0"><tbody>'+rows.map(r=>'<tr class="'+(r[3]?"hl":"")+'"><td class="l">'+r[0]+"</td><td>"+m(r[1])+'</td><td class="l mut">'+(r[2]||"")+"</td></tr>").join("")+"</tbody></table>";
+  return d?'<details class="card" id="recd"'+(st.rec?" open":"")+"><summary><b>"+t+"</b> ("+d+')</summary><div class="tw">'+tb+"</div></details>":'<div class="card tw"><h3 style="margin-top:0">'+t+"</h3>"+tb+"</div>"},
+ F1=esc(cc.fd||"FD"),N1=esc(cc.nc||"Number Collect"),ok=c.diff===0;
+ return"<h3>Result"+(cu?" for "+esc(cu.name)+" ("+esc(cu.uid)+")":"")+"</h3>"+'<div class="grid">'+kc("Merchant fees",c.fees,"o","deducted from received amount",1)+kc("Net received",c.net,"g","after merchant fees",1)+kc("Platform fees ("+f(cfg.p)+"%)",c.plat,"","",1)+kc("Management share",c.mg,"o",f(cfg.mg)+"%",1)+kc("Team-1 share",c.t1,"",f(100-n(cfg.mg))+"%",1)+"</div>"+
+ '<div class="card tw"><h3 style="margin-top:0">1. Merchant fees</h3><table><thead><tr><th class="l">Payment method</th><th>Gross amount</th><th>Fee %</th><th>Fee deducted</th><th>Net received</th></tr></thead><tbody>'+c.rows.map(r=>'<tr><td class="l">'+esc(r.m)+"</td><td>"+m(r.a)+"</td><td>"+f(r.p)+"%</td><td>"+m(r.fee)+"</td><td>"+m(r.net)+"</td></tr>").join("")+'</tbody><tfoot><tr><td class="l">Total received and fees</td><td>'+m(c.gross)+"</td><td></td><td>"+m(c.fees)+"</td><td>"+m(c.net)+"</td></tr></tfoot></table></div>"+
+ kv("2. Step by step",[["Step 1: Total net received (after merchant fees)",c.net],["Step 2: Platform fees ("+f(cfg.p)+"%)",c.plat,"of total net received"],["Step 3: Balance after platform fees",c.bal],["Step 4: Net distributable after customer withdraw",c.dist,"Step 3 minus withdraw "+m(c.wd)],["Step 5: Management share ("+f(cfg.mg)+"%)",c.mg,"first half of Step 4",1],["Step 6: Team-1 total share ("+f(100-n(cfg.mg))+"%)",c.t1,"second half of Step 4",1]])+
+ kv("3. Team-1 and Team-2 breakdown",[["FD ("+F1+") "+f(cfg.fd)+"%",c.fdA,"of Team-1 share"+ab(cc.fd,c.fdA,"FD share")],["Number Collect ("+N1+") "+f(cfg.nc)+"%",c.ncA,"of Team-1 share"+ab(cc.nc,c.ncA,"Number collect share")],["Team-2 total ("+f(100-n(cfg.fd)-n(cfg.nc))+"%)",c.t2T,"remaining of Team-1 share",1]].concat(c.t2.map(x=>["-> Team-2: "+esc(x.n)+" ("+f(x.p)+"%)",x.v,"of Team-1 share"])))+
+ '<div class="card tw"><h3 style="margin-top:0">4. Management partners</h3><table><thead><tr><th class="l">Name</th><th>Share ratio</th><th>Management profit</th><th>Platform fees</th><th>Total payable</th><th></th></tr></thead><tbody>'+c.pt.map(x=>'<tr><td class="l"><b>'+esc(x.n)+"</b></td><td>"+f(x.w)+"</td><td>"+m(x.mp)+"</td><td>"+m(x.pv)+"</td><td>"+m(x.tot)+"</td><td>"+ab(x.n,x.tot,"Management payable")+"</td></tr>").join("")+
+ "</tbody><tfoot><tr><td class=\"l\">Total</td><td>"+f(S(c.pt,"w"))+"</td><td>"+m(S(c.pt,"mp"))+"</td><td>"+m(S(c.pt,"pv"))+"</td><td>"+m(S(c.pt,"tot"))+"</td><td></td></tr></tfoot></table></div>"+
+ kv("5. Final reconciliation",[["Platform fees",c.plat],["Customer withdraw (expense)",c.wd],["Management ("+f(cfg.mg)+"%)",c.mg],["FD ("+F1+")",c.fdA],["Number Collect ("+N1+")",c.ncA]].concat(c.t2.map(x=>["Team-2: "+esc(x.n),x.v]),[["Grand total reconciled",c.rec,"must match total net received "+m(c.net),1],["Audit difference",c.diff,ok?"Matched":"Not matched: FD % + Number Collect % + Team-2 % must be 100",1]]),"audit check: "+(ok?"Matched":"Not matched"))}
+
+const P={
+ dash(){const dp=D.dp.filter(inR),wd=D.wd.filter(inR),s=dsum(dp,wd);
+  const bk=KINDS.map(k=>{const l=dp.filter(x=>x.kind===k);return'<tr><td class="l"><span class="tag">'+k+"</span></td><td>"+l.length+"</td><td>"+f(sum(l))+"</td></tr>"}).join("");
+  return["<h2>Dashboard</h2>"+fbar(),kpis(s.T,D.cust.length)+"<h3>Date by date</h3>"+s.html+'<h3>DP by type</h3><div class="card tw"><table style="min-width:0"><thead><tr><th class="l">Type</th><th>Entries</th><th>Amount</th></tr></thead><tbody>'+bk+"</tbody></table></div>"]},
+ cust(){const c=st.editC?D.cust.find(x=>x.id===st.editC):{date:today(),uid:"",name:"",fdName:"",ncName:"",remarks:""},l=D.cust.filter(x=>inR(x)&&hit(x.name,x.uid,x.remarks,fdOf(x.id),x.ncName)).sort((a,b)=>a.name.localeCompare(b.name));
+  const form='<div class="top"><h2 style="margin:0">Customers</h2><button class="btn a" data-a="addc">'+(st.showC?"Close":"+ Add customer")+"</button></div>"+
+   (st.showC?'<div class="card"><div class="row"><label>Date'+dfield("cd",c.date)+'</label><label>UID<input id="cu" value="'+esc(c.uid)+'"></label><label>Customer name<input id="cn" value="'+esc(c.name)+'"></label><label>FD name<input id="cfd" list="cfdl" autocomplete="off" value="'+esc(c.fdName)+'"><datalist id="cfdl">'+[...new Set(D.dp.concat(D.wd,D.cust).map(x=>x.fdName).filter(Boolean))].map(x=>'<option value="'+esc(x)+'">').join("")+'</datalist></label><label>Number collect name<input id="cnc" autocomplete="off" value="'+esc(c.ncName)+'"></label><label style="flex:2 1 200px">Remarks<input id="cr" value="'+esc(c.remarks)+'"></label><button class="btn a" data-a="savec">Save customer</button><button class="btn g" data-a="cancelc">Cancel</button></div></div>':"")+fbar("Name, FD name, Number collect, UID or remarks");
+  return[form,'<div class="card tw"><table><thead><tr><th class="l">Date</th><th class="l">UID</th><th class="l">Customer name</th><th class="l">FD name</th><th class="l">Number collect</th><th class="l">Remarks</th><th>DP</th><th>Withdraw</th><th>Net</th><th></th></tr></thead><tbody>'+
+   l.map(x=>{const p=sum(D.dp.filter(y=>y.cid===x.id)),w=sum(D.wd.filter(y=>ofC(y,x)));return'<tr><td class="l">'+fd(x.date)+'</td><td class="l">'+esc(x.uid)+'</td><td class="l"><button class="link" data-a="open" data-id="'+x.id+'">'+esc(x.name)+'</button></td><td class="l"><b>'+esc(fdOf(x.id))+'</b></td><td class="l">'+esc(x.ncName)+'</td><td class="l">'+esc(x.remarks)+"</td><td>"+f(p)+"</td><td>"+f(w)+'</td><td class="'+(p-w<0?"neg":"pos")+'"><b>'+f(p-w)+'</b></td><td><button class="btn g s" data-a="editc" data-id="'+x.id+'">Edit</button> '+delBtn("customers",x.id)+"</td></tr>"}).join("")+
+   (l.length?"":'<tr><td class="l mut" colspan="10">No customers yet. Press Add customer.</td></tr>')+"</tbody></table></div>"]},
+ detail(){const c=D.cust.find(x=>x.id===st.cid);if(!c){st.cid=null;return P.cust()}const dp=D.dp.filter(x=>x.cid===c.id&&inR(x)),wd=D.wd.filter(x=>ofC(x,c)&&inR(x)),s=dsum(dp,wd);
+  return['<div class="top"><div><h2 style="margin:0">'+esc(c.name)+' <span class="chip">'+esc(c.uid)+'</span>'+(fdOf(c.id)?' <span class="chip">FD: '+esc(fdOf(c.id))+'</span>':"")+(c.ncName?' <span class="chip">Number collect: '+esc(c.ncName)+'</span>':"")+'</h2><span class="mut">Added '+fd(c.date)+(c.remarks?", "+esc(c.remarks):"")+'</span></div><button class="btn g" data-a="back">Back to customers</button></div>'+fbar(),
+   kpis(s.T)+"<h3>Date by date</h3>"+s.html+"<h3>DP entries</h3>"+list("dp",dp,1)+"<h3>Withdraw entries</h3>"+list("wd",wd,1)]},
+ dp(){return entry("dp")},wd(){return entry("wd")},
+ calc(){const cs=D.cust.slice().sort((a,b)=>a.name.localeCompare(b.name)),fds=[...new Set(D.dp.concat(D.cust).map(x=>x.fdName).filter(Boolean))].map(x=>'<option value="'+esc(x)+'">').join(""),ra=(id,l,v)=>"<label>"+l+'<input type="number" step="any" id="'+id+'" value="'+v+'"></label>';
+  const form='<div class="top"><h2 style="margin:0">Calculator</h2><button class="btn g" data-a="crst">Reset</button></div><div class="card"><div class="row"><label>Customer name<select id="c_c"><option value="">Select customer</option>'+cs.map(c=>'<option value="'+c.id+'"'+(c.id===cc.cid?" selected":"")+">"+esc(c.name)+" - "+esc(c.uid)+"</option>").join("")+'</select></label><label>FD name<input id="c_f" list="fdl2" autocomplete="off" placeholder="Mark" value="'+esc(cc.fd)+'"><datalist id="fdl2">'+fds+'</datalist></label><label>Number Collect name<input id="c_n" placeholder="John" value="'+esc(cc.nc)+'"></label>'+ra("c_w","Customer withdraw",cc.wd)+"</div>"+
+   '<h3>Payment method and amount</h3><div class="tw"><table style="min-width:0"><thead><tr><th class="l">Payment method</th><th>Amount</th><th>Fee %</th></tr></thead><tbody>'+cc.rows.map((r,i)=>'<tr><td class="l">'+esc(r.m)+'</td><td><input type="number" step="any" id="c_a'+i+'" value="'+r.a+'"></td><td><input type="number" step="any" id="c_p'+i+'" value="'+r.p+'"></td></tr>').join("")+"</tbody></table></div></div>"+
+   '<details class="card"><summary><b>Rates and shares</b> (change only when needed)</summary><div class="row">'+ra("r_p","Platform fees %",cfg.p)+ra("r_mg","Management %",cfg.mg)+ra("r_fd","FD % of Team-1",cfg.fd)+ra("r_nc","Number Collect % of Team-1",cfg.nc)+'</div><div class="row" style="margin-top:12px"><label>Team-2 split (one per line: name, %)<textarea id="r_t2" rows="4">'+esc(cfg.t2)+'</textarea></label><label>Partners (one per line: name, ratio, platform fees yes or no)<textarea id="r_pt" rows="4">'+esc(cfg.pt)+"</textarea></label></div>"+
+   (adm()?'<div style="margin-top:12px"><button class="btn" data-a="csave">Save as default</button></div>':"")+"</details>";
+  return[form,cmpHTML()]},
+ sal(){const e=st.edit?D.sal.find(x=>x.id===st.edit):null,pr=e||st.pre||{},cs=D.cust.slice().sort((a,b)=>a.uid.localeCompare(b.uid)),nm=[...new Set(D.sal.map(x=>x.name).concat(D.dp.map(x=>x.fdName)).filter(Boolean))];
+  const form='<h2>Salary</h2><div class="card"><h3 style="margin:0 0 12px">'+(e?"Edit salary":"New salary")+'</h3><div class="row"><label>Date'+dfield("s_d",pr.date||today())+'</label><label>Name<input id="s_n" list="snl" autocomplete="off" value="'+esc(pr.name)+'"><datalist id="snl">'+nm.map(x=>'<option value="'+esc(x)+'">').join("")+'</datalist></label><label>Customer UID<select id="s_c"><option value="">Select UID</option>'+cs.map(c=>'<option value="'+c.id+'"'+(c.id===pr.cid?" selected":"")+">"+esc(c.uid)+" - "+esc(c.name)+"</option>").join("")+'</select></label><label style="flex:2 1 200px">Remarks<input id="s_r" value="'+esc(pr.remarks)+'"></label>'+
+   '<label>Amount<input type="number" step="any" id="s_a" value="'+(pr.amount||"")+'"></label><label>Paid<input type="number" step="any" id="s_p" value="'+(pr.paid||"")+'"></label><label>Due<input id="s_due" readonly value="'+f(n(pr.amount)-n(pr.paid))+'"></label></div><div class="row" style="margin-top:14px"><button class="btn a" data-a="ssave">Save salary</button>'+(e||st.pre?'<button class="btn g" data-a="cancel">Cancel</button>':"")+"</div></div>"+fbar("Name, customer UID or remarks");
+  const l=D.sal.filter(x=>inR(x)&&hit(x.name,x.uid,x.cname,x.remarks)).sort(byD),A=sum(l),Pd=S(l.map(x=>({v:n(x.paid)})),"v"),due=v=>'<td class="'+(v>0?"neg":"pos")+'"><b>'+f(v)+"</b></td>";
+  return[form,'<div class="grid">'+kc("Total amount",A,"g",cnt(l.length))+kc("Paid",Pd)+kc("Due",A-Pd,"o")+'</div><div class="card tw"><table><thead><tr><th class="l">Date</th><th class="l">Name</th><th class="l">Customer UID</th><th class="l">Remarks</th><th>Amount</th><th>Paid</th><th>Due</th><th></th></tr></thead><tbody>'+
+   (l.map(x=>'<tr><td class="l">'+fd(x.date)+'</td><td class="l"><b>'+esc(x.name)+'</b></td><td class="l">'+esc(x.uid)+'</td><td class="l">'+esc(x.remarks)+"</td><td>"+f(x.amount)+"</td><td>"+f(x.paid)+"</td>"+due(n(x.amount)-n(x.paid))+'<td><button class="btn g s" data-a="editx" data-k="sal" data-id="'+x.id+'">Edit</button> '+delBtn("salary",x.id)+"</td></tr>").join("")||'<tr><td class="l mut" colspan="8">No salary entries yet.</td></tr>')+
+   '</tbody><tfoot><tr><td class="l" colspan="4">Total</td><td>'+f(A)+"</td><td>"+f(Pd)+"</td>"+due(A-Pd)+"<td></td></tr></tfoot></table></div>"]},
+ backup(){return['<h2>Backup</h2><div class="card"><p>Download every customer, DP, withdraw and salary entry.</p><div class="row"><button class="btn a" data-a="bjson">Download backup (JSON)</button><button class="btn g" data-a="bcsv">Download CSV for Excel</button></div></div>'+
+  (adm()?'<div class="card"><h3 style="margin-top:0">Restore</h3><p class="note">Choose a JSON backup. This replaces all current data.</p><div class="row"><label>Backup file<input type="file" id="rf" accept=".json"></label><button class="btn d" data-a="restore">Restore</button></div></div>':""),""]},
+ users(){return['<h2>Users</h2><div class="card"><div class="row"><label>Name<input id="un"></label><label>Email<input id="ue" type="email"></label><label>Password<input id="up" type="password" autocomplete="new-password"></label><label>Role<select id="ur"><option value="manager">Manager</option><option value="admin">Admin</option></select></label><button class="btn a" data-a="addu">Add user</button></div></div>',
+  '<div class="card tw"><table><thead><tr><th class="l">Name</th><th class="l">Email</th><th class="l">Role</th><th class="l">Status</th><th></th></tr></thead><tbody>'+D.users.map(u=>'<tr><td class="l">'+esc(u.name)+'</td><td class="l">'+esc(u.email)+'</td><td class="l">'+u.role+'</td><td class="l">'+(u.active?"Active":"Disabled")+'</td><td>'+(u.id===me.uid?"":'<button class="btn g s" data-a="urole" data-id="'+u.id+'">Make '+(u.role==="admin"?"manager":"admin")+'</button> <button class="btn g s" data-a="uact" data-id="'+u.id+'">'+(u.active?"Disable":"Enable")+"</button>")+"</td></tr>").join("")+"</tbody></table></div>"]}};
+const NAV=[["dash","📊","Dashboard"],["cust","👥","Customers"],["dp","📥","Daily DP"],["wd","📤","Daily Withdraw"],["calc","🧮","Calculator"],["sal","💵","Salary"],["backup","💾","Backup"]];
+const page=()=>P[st.v==="cust"&&st.cid?"detail":st.v]();
+function draw(){if(!me)return;const items=NAV.concat(adm()?[["users","🔐","Users"]]:[]),[fm,dt]=page();
+ $("#app").innerHTML='<div class="bar"><b>IAA Ledger</b><span>'+esc(me.name)+" · "+me.role+(store.demo?" · demo":"")+'</span><a data-v="out">Sign out</a></div><div class="app"><nav>'+items.map(m=>'<a data-v="'+m[0]+'" class="'+(st.v===m[0]?"on":"")+'"><i>'+m[1]+"</i>"+m[2]+"</a>").join("")+'</nav><main><div id="pgf">'+fm+'</div><div id="dt">'+dt+"</div></main></div>"}
+function drawData(){if(!me||!$("#dt"))return;$("#dt").innerHTML=page()[1]}
+
+function loginView(setup,msg){$("#app").innerHTML='<div class="login"><form class="card"><h2>'+(setup?"First-time setup":"DP Manager")+'</h2>'+(setup?'<input id="ln" placeholder="Your name">':"")+'<input id="le" type="email" placeholder="Email" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><button class="btn a" style="width:100%" type="submit">'+(setup?"Create admin account":"Sign in")+'</button><p class="note" id="lm">'+esc(msg||"")+'</p><p class="note"><a href="#" id="lt">'+(setup?"Back to sign in":"First time? Create the admin account")+"</a></p></form></div>";
+ $("#lt").onclick=e=>{e.preventDefault();loginView(!setup)};
+ $(".login form").onsubmit=async e=>{e.preventDefault();try{if(setup)await store.setup($("#ln").value.trim()||"Admin",$("#le").value.trim(),$("#lp").value);else await store.signIn($("#le").value.trim(),$("#lp").value)}catch(x){$("#lm").textContent=x.message}}}
+
+
+document.addEventListener("click",e=>{const pk=e.target.closest&&e.target.closest(".dpk");if(pk){try{pk.showPicker()}catch(x){}return}
+const nv=e.target.closest("[data-v]");if(nv){const v=nv.dataset.v;if(v==="out")return store.signOut();st.v=v;home();return draw()}
+ const b=e.target.closest("[data-a]");if(!b||!me)return;const a=b.dataset.a,id=b.dataset.id,k=b.dataset.k;if(a!=="del")st.arm="";
+ if(a==="clr"){st.from=st.to=st.q="";return draw()}
+ if(a==="open"){st.cid=id;st.v="cust";return draw()}if(a==="back"){home();return draw()}
+ if(a==="addc"){st.showC=!st.showC;st.editC=null;return draw()}if(a==="editc"){st.showC=true;st.editC=id;return draw()}if(a==="cancelc"){st.showC=false;st.editC=null;return draw()}
+ if(a==="savec"){const d={date:dget("cd")||today(),uid:$("#cu").value.trim(),name:$("#cn").value.trim(),fdName:$("#cfd").value.trim(),ncName:$("#cnc").value.trim(),remarks:$("#cr").value.trim()};if(dbad("cd"))return toast("Enter a valid date, like 10/12/2026");if(!d.uid||!d.name)return toast("Enter the customer name and UID");
+  if(D.cust.some(c=>c.uid.toLowerCase()===d.uid.toLowerCase()&&c.id!==st.editC))return toast("This UID is already used by another customer");
+  const c0=st.editC?D.cust.find(x=>x.id===st.editC):null;if(c0){D.dp.filter(x=>x.cid===c0.id).forEach(x=>guard(store.upd("dp",x.id,{name:d.name,uid:d.uid})));D.wd.filter(x=>ofC(x,c0)).forEach(x=>guard(store.upd("wd",x.id,{uid:d.uid,cid:c0.id})))}
+  if(st.editC)D.sal.filter(x=>x.cid===st.editC).forEach(x=>guard(store.upd("salary",x.id,{uid:d.uid,cname:d.name})));
+  guard(st.editC?store.upd("customers",st.editC,d):store.add("customers",{...d,by:me.name}));st.showC=false;st.editC=null;draw();return toast("Saved")}
+ if(a==="editx"){st.v=k;st.cid=null;st.edit=id;draw();return scrollTo(0,0)}if(a==="cancel"){st.edit=null;st.pre=null;return draw()}
+ if(a==="fsave"){const dpk=k==="dp",c=dpk?D.cust.find(x=>x.id===$("#f_c").value):null,am=n($("#f_a").value),uid=dpk?"":$("#f_u").value.trim();if(dpk&&!c)return toast("Select a customer");if(!dpk&&!uid)return toast("Enter the UID");if(!(am>0))return toast("Enter the amount");
+  if(dbad("f_d"))return toast("Enter a valid date, like 10/12/2026");
+  const d={date:dget("f_d")||today(),remarks:$("#f_r").value.trim(),amount:am,by:me.name};
+  if(dpk){d.cid=c.id;d.uid=c.uid;d.name=c.name;d.kind=$("#f_t").value;d.fdName=$("#f_f").value.trim()}else{const cu=D.cust.find(x=>x.uid.toLowerCase()===uid.toLowerCase());d.uid=cu?cu.uid:uid;d.cid=cu?cu.id:"";d.fdName=$("#f_f").value.trim()}
+  st.dd=d.date;guard(st.edit?store.upd(k,st.edit,d):store.add(k,d));st.edit=null;draw();return toast("Saved")}
+ if(a==="del"){if(st.arm!==k+id){st.arm=k+id;return drawData()}st.arm="";
+  if(k==="customers"){D.dp.filter(x=>x.cid===id).forEach(x=>guard(store.del("dp",x.id)));D.wd.filter(x=>ofC(x,D.cust.find(c=>c.id===id)||{})).forEach(x=>guard(store.del("wd",x.id)));D.sal.filter(x=>x.cid===id).forEach(x=>guard(store.del("salary",x.id)))}return guard(store.del(k,id))}
+ if(a==="ssave"){const name=$("#s_n").value.trim(),c=D.cust.find(x=>x.id===$("#s_c").value),am=n($("#s_a").value),pd=n($("#s_p").value);if(dbad("s_d"))return toast("Enter a valid date, like 10/12/2026");if(!name)return toast("Enter the name");if(!c)return toast("Select the customer UID");if(!(am>0))return toast("Enter the amount");
+  const d={date:dget("s_d")||today(),name,cid:c.id,uid:c.uid,cname:c.name,remarks:$("#s_r").value.trim(),amount:am,paid:pd,due:+(am-pd).toFixed(2),by:me.name};
+  guard(st.edit?store.upd("salary",st.edit,d):store.add("salary",d));st.edit=null;st.pre=null;draw();return toast("Saved")}
+ if(a==="tosal"){const c=D.cust.find(x=>x.id===cc.cid);st.pre={name:b.dataset.name,cid:c?c.id:"",amount:b.dataset.amt,remarks:b.dataset.why};st.v="sal";st.edit=null;draw();return scrollTo(0,0)}
+ if(a==="crst"){cc={cid:"",fd:"",nc:"",wd:"",rows:rows0()};return draw()}
+ if(a==="csave")return guard(store.saveSettings({...cfg}).then(()=>toast("Rates saved as default")));
+ if(a==="bjson")return guard(store.all().then(o=>dl("iaa-backup-"+today()+".json",new Blob([JSON.stringify({v:1,at:Date.now(),...o},null,1)],{type:"application/json"}))));
+ if(a==="bcsv"){const q=r=>r.map(c=>'"'+String(c==null?"":c).replace(/"/g,'""')+'"').join(","),rows=[["Customers"],["Date","UID","Customer name","FD name","Number collect name","Remarks"],...D.cust.map(c=>[c.date,c.uid,c.name,fdOf(c.id),c.ncName,c.remarks]),[],["Daily DP"],["Date","Customer","FD name","UID","Type","Remarks","Amount"],...D.dp.slice().sort(byD).map(x=>[x.date,x.name,fdE(x),x.uid,x.kind,x.remarks,x.amount]),[],["Daily Withdraw"],["Date","UID","FD name","Remarks","Amount"],...D.wd.slice().sort(byD).map(x=>[x.date,x.uid,fdE(x),x.remarks,x.amount]),[],["Salary"],["Date","Name","Customer UID","Remarks","Amount","Paid","Due"],...D.sal.slice().sort(byD).map(x=>[x.date,x.name,x.uid,x.remarks,x.amount,x.paid,x.due])];
+  return dl("iaa-"+today()+".csv",new Blob(["\ufeff"+rows.map(q).join("\r\n")],{type:"text/csv"}))}
+ if(a==="restore"){const file=$("#rf").files[0];if(!file)return toast("Choose a backup file first");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Sure? This replaces all data";return}
+  file.text().then(t=>{const o=JSON.parse(t);if(!o||!o.customers||!o.dp||!o.wd)throw new Error("This is not a valid backup file");return store.restore(o)}).then(()=>toast("Restore finished")).catch(x=>toast(x.message));b.dataset.sure="";b.textContent="Restore";return}
+  if(a==="addu"){const u={name:$("#un").value.trim(),email:$("#ue").value.trim(),pw:$("#up").value,role:$("#ur").value};if(!u.name||!u.email||u.pw.length<6)return toast("Enter name, email and a password of 6+ characters");
+  guard(store.addUser(u).then(()=>{toast("User added");$("#un").value=$("#ue").value=$("#up").value=""}));return}
+ if(a==="urole"){const u=D.users.find(x=>x.id===id);return guard(store.setUser(id,{role:u.role==="admin"?"manager":"admin"}))}
+ if(a==="uact"){const u=D.users.find(x=>x.id===id);return guard(store.setUser(id,{active:!u.active}))}});
+document.addEventListener("input",e=>{const t=e.target,id=t.id||"";
+ if(t.classList&&t.classList.contains("dpk")){const tx=$("#"+t.dataset.for);if(tx){tx.value=dmy(t.value);tx.dispatchEvent(new Event("input",{bubbles:true}))}return}
+ if(t.dataset&&t.dataset.dt){if(!/^delete/.test(e.inputType||"")){const d=t.value.replace(/\D/g,"").slice(0,8);t.value=d.length>4?d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4):d.length>2?d.slice(0,2)+"/"+d.slice(2):d}const pk=document.querySelector('.dpk[data-for="'+t.id+'"]');if(pk)pk.value=dparse(t.value)}
+ if(id==="c_c"){const c=D.cust.find(x=>x.id===t.value);if(c){$("#c_f").value=c.fdName||"";$("#c_n").value=c.ncName||""}}
+ if(/^c_/.test(id)){cc.cid=$("#c_c").value;cc.fd=$("#c_f").value;cc.nc=$("#c_n").value;cc.wd=$("#c_w").value;cc.rows.forEach((r,i)=>{r.a=$("#c_a"+i).value;r.p=$("#c_p"+i).value});return drawData()}
+ if(/^r_/.test(id)){["p","mg","fd","nc"].forEach(k=>cfg[k]=$("#r_"+k).value);cfg.t2=$("#r_t2").value;cfg.pt=$("#r_pt").value;return drawData()}
+ if(id==="s_a"||id==="s_p"){$("#s_due").value=f(n($("#s_a").value)-n($("#s_p").value));return}
+ const setFd=c=>{const ff=$("#f_f");if(!ff)return;if(c&&c.fdName){ff.value=c.fdName;ff.readOnly=true}else{if(ff.readOnly)ff.value="";ff.readOnly=false}};
+ if(t.id==="f_u"&&!t.readOnly){setFd(D.cust.find(x=>x.uid.toLowerCase()===t.value.trim().toLowerCase()));return}
+ if(t.id==="f_c"){const c=D.cust.find(x=>x.id===t.value),u=$("#f_u");if(u)u.value=c?c.uid:"";setFd(c);return}
+ if(t.id==="ff"||t.id==="ft"){st.from=dget("ff");st.to=dget("ft");return drawData()}if(t.id==="fq"){st.q=t.value;drawData()}});
+document.addEventListener("toggle",e=>{if(e.target.id==="recd")st.rec=e.target.open},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&/^[fs]_/.test(e.target.id||"")){const b=document.querySelector('[data-a="fsave"],[data-a="ssave"]');if(b)b.click()}});
+
+function memStore(role){let id=100;const sub={},t=today(),y=new Date(Date.now()-3*864e5-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),now=Date.now(),
+ D={customers:[{id:"c1",date:t,uid:"IAA-100299",name:"Emdadul",fdName:"Mark",ncName:"John",remarks:"",at:now},{id:"c2",date:t,uid:"IAA-100328",name:"Arafat",fdName:"Sam",ncName:"Alex",remarks:"VIP",at:now}],
+  dp:[{id:"p1",date:t,cid:"c1",uid:"IAA-100299",name:"Emdadul",kind:"1st DP",fdName:"Mark",remarks:"",amount:5000,at:now},{id:"p2",date:t,cid:"c2",uid:"IAA-100328",name:"Arafat",kind:"Feed",fdName:"Sam",remarks:"",amount:2500,at:now},{id:"p3",date:y,cid:"c1",uid:"IAA-100299",name:"Emdadul",kind:"Feed",fdName:"Mark",remarks:"",amount:700,at:now}],
+  wd:[{id:"w1",date:t,fdName:"Mark",cid:"c1",uid:"IAA-100299",remarks:"",amount:1200,at:now},{id:"w2",date:y,fdName:"Sam",cid:"c2",uid:"IAA-100328",remarks:"",amount:800,at:now},{id:"w3",date:y,fdName:"Mark",cid:"c1",uid:"IAA-100299",remarks:"",amount:300,at:now}],salary:[],settings:null,users:[{id:"u1",name:"Demo",email:"demo@demo.com",role:"admin",active:true}]};
+ const get=c=>JSON.parse(JSON.stringify(D[c])),emit=c=>(sub[c]||[]).forEach(cb=>cb(get(c)));
+ return{demo:1,onUser(cb){cb({uid:"u1",name:"Demo",role:role==="manager"?"manager":"admin",active:true})},signIn(){},signOut(){location.search=""},watch(c,cb){(sub[c]=sub[c]||[]).push(cb);cb(get(c))},
+  async add(c,d){D[c].push({id:"m"+ ++id,...d,at:Date.now()});emit(c)},async upd(c,i,d){Object.assign(D[c].find(x=>x.id===i),d);emit(c)},async del(c,i){D[c]=D[c].filter(x=>x.id!==i);emit(c)},
+  async all(){return{customers:get("customers"),dp:get("dp"),wd:get("wd"),salary:get("salary")}},async restore(o){["customers","dp","wd","salary"].filter(c=>c!=="salary"||o.salary).forEach(c=>{D[c]=o[c]||[];emit(c)})},
+  async addUser(u){D.users.push({id:"m"+ ++id,name:u.name,email:u.email,role:u.role,active:true});emit("users")},async setUser(i,p){Object.assign(D.users.find(x=>x.id===i),p);emit("users")},async setup(){},async saveSettings(d){D.settings=d;emit("settings")}}}
+/* ---- Firebase store ---- */
+async function fbStore(cfg){const[A,F,U]=await Promise.all([import(G+"firebase-app.js"),import(G+"firebase-firestore.js"),import(G+"firebase-auth.js")]);
+ const app=A.initializeApp(cfg),db=F.getFirestore(app),au=U.getAuth(app),col=c=>F.collection(db,c),dc=(c,i)=>F.doc(db,c,i);
+ return{onUser(cb){U.onAuthStateChanged(au,async u=>{if(!u)return cb(null);const s=await F.getDoc(dc("users",u.uid));cb(s.exists()?{uid:u.uid,...s.data()}:{uid:u.uid,none:true})})},
+  signIn:(e,p)=>U.signInWithEmailAndPassword(au,e,p),signOut:()=>U.signOut(au),
+  async setup(name,email,pw){const c=await U.createUserWithEmailAndPassword(au,email,pw);try{const b=F.writeBatch(db);b.set(dc("users",c.user.uid),{name,email,role:"admin",active:true});b.set(dc("meta","setup"),{at:Date.now()});await b.commit()}catch(e){await c.user.delete();throw new Error("Setup is already done. Ask your admin to create your account.")}},
+  async addUser(u){const sec=A.initializeApp(cfg,"sec"+Date.now()),sa=U.getAuth(sec);try{const c=await U.createUserWithEmailAndPassword(sa,u.email,u.pw);await F.setDoc(dc("users",c.user.uid),{name:u.name,email:u.email,role:u.role,active:true})}finally{await U.signOut(sa)}},
+  setUser:(i,p)=>F.updateDoc(dc("users",i),p),
+  watch(c,cb){if(c==="settings")return F.onSnapshot(dc("settings","config"),s=>cb(s.exists()?s.data():null),e=>console.error(e));
+   return F.onSnapshot(col(c),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>console.error(e))},
+  add:(c,d)=>F.addDoc(col(c),{...d,at:Date.now()}),upd:(c,i,d)=>F.updateDoc(dc(c,i),d),del:(c,i)=>F.deleteDoc(dc(c,i)),saveSettings:d=>F.setDoc(dc("settings","config"),d),
+  async all(a){const o={};for(const c of["customers","dp","wd","salary"])o[c]=(await F.getDocs(col(c))).docs.map(d=>({id:d.id,...d.data()}));const s=await F.getDoc(dc("settings","config"));o.settings=s.exists()?s.data():null;return o},
+  async restore(o){const ops=[];for(const c of["customers","dp","wd"].concat(o.salary?["salary"]:[])){(await F.getDocs(col(c))).docs.forEach(d=>ops.push(b=>b.delete(d.ref)));(o[c]||[]).forEach(x=>{const{id,...rest}=x;ops.push(b=>b.set(dc(c,id),rest))})}
+   if(o.settings)ops.push(b=>b.set(dc("settings","config"),o.settings));for(let i=0;i<ops.length;i+=400){const b=F.writeBatch(db);ops.slice(i,i+400).forEach(op=>op(b));await b.commit()}}}}
+
+
+function watchAll(){store.watch("customers",l=>{D.cust=l;drawData()});store.watch("dp",l=>{D.dp=l;drawData()});store.watch("wd",l=>{D.wd=l;drawData()});store.watch("salary",l=>{D.sal=l;drawData()});store.watch("settings",s=>{if(s)cfg={...cfg,...s}});if(adm())store.watch("users",l=>{D.users=l;if(st.v==="users")drawData()})}
+async function start(){
+ try{if(Q.has("demo"))store=memStore(Q.get("demo"));else{const c=(await import("./firebase-config.js")).default;
+  if(!c||!c.apiKey||/PASTE/.test(c.apiKey)){$("#app").innerHTML='<div class="login"><div class="card"><h2>Almost ready</h2><p>Open <b>firebase-config.js</b> and paste your Firebase web app settings, then upload it again.</p><p><a href="?demo">Open the demo with sample data</a></p></div></div>';return}store=await fbStore(c)}}
+ catch(e){$("#app").innerHTML='<div class="login"><div class="card"><h2>Could not start</h2><p>'+esc(e.message)+"</p></div></div>";return}
+ let started=false;store.onUser(u=>{if(!u){me=null;started=false;return loginView(false)}
+  if(u.none){me=null;store.signOut();return loginView(false,"This account has no access yet. Ask your admin.")}
+  if(u.active===false){me=null;store.signOut();return loginView(false,"This account is disabled.")}
+  me=u;if(!started){started=true;watchAll()}draw()})}
+start();
+
+</script></body></html>
