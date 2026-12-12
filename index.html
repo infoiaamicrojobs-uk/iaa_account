@@ -57,7 +57,7 @@ const dparse=t=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(t||"").tr
 const dget=id=>dparse(($("#"+id)||{}).value),dbad=id=>{const e=$("#"+id);return!!(e&&e.value.trim()&&!dparse(e.value))};
 const dfield=(id,v)=>'<span class="dt"><input id="'+id+'" data-dt="1" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" autocomplete="off" value="'+dmy(v)+'"><input type="date" class="dpk" tabindex="-1" aria-label="Pick date" data-for="'+id+'" value="'+(v||"")+'"></span>';
 const G="https://www.gstatic.com/firebasejs/10.12.2/",Q=new URLSearchParams(location.search);
-const KINDS=["1st DP","Feed","1st Premium","Event"];
+const KINDS=["1st DP","Feed","1st Premium","Event","1st Kill","2nd Kill","Gift Box","Safety DP","Credit Score","Kill","Others"];
 let store,me=null,D={cust:[],dp:[],wd:[],sal:[],users:[]},st={v:"dash",cid:null,from:"",to:"",q:"",edit:null,arm:"",showC:false,editC:null,dd:""};
 const adm=()=>me&&me.role==="admin";
 const toast=t=>{const d=document.createElement("div");d.className="toast"+(/^(Enter|Select|This|Choose|Something|Not)/.test(t)?" err":"");d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3000)};
